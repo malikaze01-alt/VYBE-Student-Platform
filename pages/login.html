@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYBE | Welcome</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #17152f, #5145b9);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #5145b9;
+            font-size: 38px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 9px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: #5145b9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #39318c;
+        }
+
+        .switch {
+            margin-top: 22px;
+            color: #666;
+        }
+
+        .switch a {
+            color: #5145b9;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .message {
+            color: #c0392b;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>VYBE.</h1>
+    <p class="subtitle">Connect. Share. Grow.</p>
+
+    <form id="registerForm">
+        <h2>Create Account</h2>
+
+        <input id="name" type="text"
+            placeholder="Full Name" required>
+
+        <input id="email" type="email"
+            placeholder="Email Address" required>
+
+        <input id="username" type="text"
+            placeholder="Choose Username" required>
+
+        <input id="password" type="password"
+            placeholder="Create Password" required minlength="8">
+
+        <button type="submit">Create Account</button>
+
+        <p class="switch">
+            Already a member?
+            <a onclick="showLogin()">Sign In</a>
+        </p>
+    </form>
+
+    <form id="loginForm" class="hidden">
+        <h2>Welcome Back!</h2>
+
+        <input id="loginEmail" type="email"
+            placeholder="Email Address" required>
+
+        <input id="loginPassword" type="password"
+            placeholder="Password" required>
+
+        <button type="submit">Sign In</button>
+
+        <p class="switch">
+            New to VYBE?
+            <a onclick="showRegister()">Create Account</a>
+        </p>
+    </form>
+
+    <p id="message" class="message"></p>
+
+</div>
+
+<script>
+    function showLogin() {
+        document.getElementById("registerForm").classList.add("hidden");
+        document.getElementById("loginForm").classList.remove("hidden");
+        document.getElementById("message").textContent = "";
+    }
+
+    function showRegister() {
+        document.getElementById("loginForm").classList.add("hidden");
+        document.getElementById("registerForm").classList.remove("hidden");
+        document.getElementById("message").textContent = "";
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const username = document.getElementById("username").value.trim();
+
+        const profile = {
+            name: name,
+            username: "@" + username.replace(/^@/, ""),
+            email: email,
+            university: "Not added yet",
+            major: "Not added yet",
+            year: "Not added yet",
+            bio: "Welcome to my VYBE profile!"
+        };
+
+        localStorage.setItem("vybeProfile", JSON.stringify(profile));
+        localStorage.setItem("vybeDemoEmail", email);
+
+        alert("Welcome to VYBE! Your demo profile is ready.");
+
+        window.location.href = "profile.html";
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+        const savedEmail = localStorage.getItem("vybeDemoEmail");
+
+        if (email === savedEmail && savedEmail !== null) {
+            window.location.href = "profile.html";
+        } else {
+            document.getElementById("message").textContent =
+                "Demo account not found. Please create an account first.";
+        }
+    });
+</script>
+
+</body>
+</html>

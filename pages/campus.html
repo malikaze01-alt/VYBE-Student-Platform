@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VYBE | Campus Life</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5fb;
+            color: #20243a;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #00000008;
+        }
+
+        .logo {
+            color: #5145d9;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #5145d9;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #5145d9, #8275ef);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+        }
+
+        .event-grid, .club-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px #00000008;
+        }
+
+        .card h3 {
+            margin: 12px 0;
+        }
+
+        .card p {
+            color: #667085;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .category {
+            color: #5145d9;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .details {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        button {
+            background: #5145d9;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background: #4035bd;
+        }
+
+        .announcement {
+            background: white;
+            padding: 20px;
+            border-left: 5px solid #5145d9;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .study-box {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+        }
+
+        .study-box input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 15px;
+        }
+
+        .study-group {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        footer {
+            background: #17213b;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+        }
+
+        @media(max-width: 700px) {
+            .event-grid, .club-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">VYBE.</div>
+        <a href="community.html">Back to Community</a>
+    </nav>
+
+    <section class="hero">
+        <h1>Experience Campus Life 🎓</h1>
+
+        <p>
+            Discover events, meet new people,
+            join clubs and connect with your campus.
+        </p>
+    </section>
+
+    <main class="container">
+
+        <!-- CAMPUS EVENTS -->
+
+        <section class="section">
+
+            <h2>🎉 Upcoming Campus Events</h2>
+
+            <div class="event-grid">
+
+                <div class="card">
+
+                    <span class="category">TECHNOLOGY</span>
+
+                    <h3>Student Tech Conference</h3>
+
+                    <p>
+                        Connect with technology enthusiasts,
+                        developers and innovators.
+                    </p>
+
+                    <div class="details">
+                        📅 Date: To be announced<br>
+                        📍 Location: Campus
+                    </div>
+
+                    <button onclick="registerEvent(this)">
+                        Register Interest
+                    </button>
+
+                </div>
+
+                <div class="card">
+
+                    <span class="category">SOCIAL EVENT</span>
+
+                    <h3>Campus Welcome Party</h3>
+
+                    <p>
+                        Meet new students, make friends
+                        and enjoy campus activities.
+                    </p>
+
+                    <div class="details">
+                        📅 Date: To be announced<br>
+                        📍 Location: Student Center
+                    </div>
+
+                    <button onclick="registerEvent(this)">
+                        Register Interest
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- STUDENT CLUBS -->
+
+        <section class="section">
+
+            <h2>🌟 Explore Student Clubs</h2>
+
+            <div class="club-grid">
+
+                <div class="card">
+                    <h3>💻 Technology Club</h3>
+                    <p>
+                        Explore programming, cybersecurity,
+                        artificial intelligence and technology.
+                    </p>
+                    <button onclick="joinClub(this)">
+                        Join Club
+                    </button>
+                </div>
+
+                <div class="card">
+                    <h3>🚀 Entrepreneurship Club</h3>
+                    <p>
+                        Share business ideas, build startups
+                        and connect with future entrepreneurs.
+                    </p>
+                    <button onclick="joinClub(this)">
+                        Join Club
+                    </button>
+                </div>
+
+                <div class="card">
+                    <h3>📸 Photography Club</h3>
+                    <p>
+                        Connect with creative students,
+                        photographers and visual storytellers.
+                    </p>
+                    <button onclick="joinClub(this)">
+                        Join Club
+                    </button>
+                </div>
+
+                <div class="card">
+                    <h3>⚽ Sports Club</h3>
+                    <p>
+                        Discover sporting activities,
+                        competitions and student teams.
+                    </p>
+                    <button onclick="joinClub(this)">
+                        Join Club
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- STUDY GROUPS -->
+
+        <section class="section">
+
+            <h2>📚 Find Study Groups</h2>
+
+            <div class="study-box">
+
+                <p>Find students studying your course.</p>
+
+                <input
+                    type="text"
+                    id="courseInput"
+                    placeholder="Enter course (e.g. CSC 226)"
+                >
+
+                <button onclick="findStudyGroup()">
+                    Find Groups
+                </button>
+
+                <div id="studyResults"></div>
+
+            </div>
+
+        </section>
+
+        <!-- ANNOUNCEMENTS -->
+
+        <section class="section">
+
+            <h2>📢 Campus Announcements</h2>
+
+            <div class="announcement">
+                <h3>Academic Updates</h3>
+                <p>
+                    Stay informed about academic activities,
+                    registration and important deadlines.
+                </p>
+            </div>
+
+            <div class="announcement">
+                <h3>Student Activities</h3>
+                <p>
+                    Check this section for student events,
+                    workshops and campus activities.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 VYBE. Connect. Share. Belong.</p>
+    </footer>
+
+    <script>
+
+        function registerEvent(button) {
+
+            button.textContent = "Interest Registered ✓";
+            button.disabled = true;
+            button.style.background = "#168653";
+
+        }
+
+        function joinClub(button) {
+
+            button.textContent = "Joined ✓";
+            button.disabled = true;
+            button.style.background = "#168653";
+
+        }
+
+        function findStudyGroup() {
+
+            const course = document
+                .getElementById("courseInput")
+                .value.trim();
+
+            const results = document
+                .getElementById("studyResults");
+
+            if (course === "") {
+                alert("Please enter a course name.");
+                return;
+            }
+
+            results.innerHTML = "";
+
+            const group = document.createElement("div");
+            group.className = "study-group";
+
+            const heading = document.createElement("h3");
+            heading.textContent = course.toUpperCase();
+
+            const message = document.createElement("p");
+            message.textContent =
+                "You've searched for this course. Study group matching will be available when student accounts are connected.";
+
+            group.append(heading, message);
+            results.appendChild(group);
+
+        }
+
+    </script>
+
+</body>
+</html>

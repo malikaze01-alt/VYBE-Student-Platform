@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VYBE | Innovations Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5fb;
+            color: #20243a;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #5145d9;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #5145d9;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #5145d9, #8b5cf6);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .submit-box {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 35px;
+        }
+
+        .submit-box h2 {
+            margin-bottom: 18px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            background: #5145d9;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #4035bd;
+        }
+
+        .section-title {
+            margin-bottom: 22px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px #00000008;
+        }
+
+        .project-card h3 {
+            margin: 13px 0;
+        }
+
+        .project-card p {
+            color: #667085;
+            line-height: 1.6;
+        }
+
+        .category {
+            color: #5145d9;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .author {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .empty-message {
+            display: none;
+            color: #667085;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: #17213b;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+        }
+
+        @media(max-width: 700px) {
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">VYBE.</div>
+    <a href="../index.html">Home</a>
+    <a href="community.html">Community</a>
+    <a href="groups.html">Groups</a>
+    <a href="opportunities.html">Opportunities</a>
+    <a href="games.html">Games</a>
+    <a href="students.html">Students</a>
+    <a href="connections.html">Connections</a>
+    <a href="innovations.html">Innovations</a>
+    <a href="notifications.html">Notifications</a>
+    <a href="profile.html">Profile</a>
+    <a href="messages.html">Messages</a>
+</nav>
+
+
+    <section class="hero">
+        <h1>Ideas Become Innovation 💡</h1>
+        <p>
+            Discover student projects, share inventions
+            and turn creative ideas into reality.
+        </p>
+    </section>
+
+    <main class="container">
+
+        <div class="submit-box">
+
+            <h2>Showcase Your Innovation</h2>
+
+            <form id="projectForm">
+
+                <input
+                    type="text"
+                    id="projectTitle"
+                    placeholder="Project or idea title"
+                    required
+                >
+
+                <select id="projectCategory" required>
+                    <option value="">Choose a category</option>
+                    <option>Technology</option>
+                    <option>Business</option>
+                    <option>Research</option>
+                    <option>Engineering</option>
+                    <option>Creative Arts</option>
+                    <option>Other</option>
+                </select>
+
+                <textarea
+                    id="projectDescription"
+                    placeholder="Describe your idea or project..."
+                    required
+                ></textarea>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Your name"
+                    required
+                >
+
+                <button type="submit">
+                    Publish Innovation
+                </button>
+
+            </form>
+
+        </div>
+
+        <h2 class="section-title">
+            Student Innovations
+        </h2>
+
+        <div class="project-grid" id="projectGrid">
+
+            <div class="project-card">
+                <span class="category">TECHNOLOGY</span>
+                <h3>Smart Campus App</h3>
+                <p>
+                    A digital platform designed to help students
+                    connect, access campus resources and discover
+                    academic opportunities.
+                </p>
+                <div class="author">By VYBE Student Community</div>
+            </div>
+
+            <div class="project-card">
+                <span class="category">ENGINEERING</span>
+                <h3>Solar Energy Innovation</h3>
+                <p>
+                    Exploring sustainable energy solutions
+                    through affordable solar technology.
+                </p>
+                <div class="author">By VYBE Student Community</div>
+            </div>
+
+        </div>
+
+        <p class="empty-message" id="emptyMessage">
+            No innovations have been submitted yet.
+        </p>
+
+    </main>
+
+    <footer>
+        <p>© 2026 VYBE. Connect. Share. Belong.</p>
+    </footer>
+
+    <script>
+
+        const form = document.getElementById("projectForm");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const title =
+                document.getElementById("projectTitle").value.trim();
+
+            const category =
+                document.getElementById("projectCategory").value;
+
+            const description =
+                document.getElementById("projectDescription").value.trim();
+
+            const author =
+                document.getElementById("studentName").value.trim();
+
+            if (!title || !category || !description || !author) {
+                alert("Please complete all fields.");
+                return;
+            }
+
+            const card = document.createElement("div");
+            card.className = "project-card";
+
+            const categoryText = document.createElement("span");
+            categoryText.className = "category";
+            categoryText.textContent = category.toUpperCase();
+
+            const heading = document.createElement("h3");
+            heading.textContent = title;
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent = description;
+
+            const authorText = document.createElement("div");
+            authorText.className = "author";
+            authorText.textContent = "By " + author;
+
+            card.append(
+                categoryText,
+                heading,
+                paragraph,
+                authorText
+            );
+
+            document.getElementById("projectGrid").prepend(card);
+
+            document.getElementById("emptyMessage").style.display = "none";
+
+            form.reset();
+
+            alert("Your innovation has been published!");
+
+        });
+
+    </script>
+
+</body>
+</html>

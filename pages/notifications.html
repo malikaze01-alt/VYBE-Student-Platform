@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYBE | Notifications</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        header {
+            background: #25215c;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        nav {
+            background: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            margin: 10px;
+            color: #25215c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .notification {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .notification p {
+            margin-bottom: 8px;
+        }
+
+        .notification small {
+            color: #777;
+        }
+
+        .unread {
+            border-left: 5px solid #25215c;
+        }
+
+        button {
+            background: #25215c;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        @media (max-width: 600px) {
+    header {
+        padding: 20px 12px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 4px;
+        font-size: 14px;
+    }
+
+    main {
+        width: auto;
+        margin: 15px;
+        padding: 10px;
+    }
+
+    .notification {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🔔 VYBE Notifications</h1>
+    <p>Stay updated with your student community.</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="community.html">Community</a>
+    <a href="students.html">Students</a>
+    <a href="connections.html">Connections</a>
+    <a href="messages.html">Messages</a>
+    <a href="profile.html">Profile</a>
+</nav>
+
+<main>
+    <h2>Your Notifications</h2>
+
+    <div id="notificationList">
+
+        <div class="notification unread">
+            <p>👥 <strong>New connection request</strong></p>
+            <p>David Johnson wants to connect with you.</p>
+            <small>Just now</small>
+        </div>
+
+        <div class="notification unread">
+            <p>💬 <strong>New message</strong></p>
+            <p>Sarah Williams sent you a message.</p>
+            <small>Recently</small>
+        </div>
+
+        <div class="notification">
+            <p>🎓 <strong>New opportunity</strong></p>
+            <p>A new scholarship opportunity has been posted.</p>
+            <small>Earlier</small>
+        </div>
+
+    </div>
+
+    <button onclick="markAllRead()">Mark All as Read</button>
+</main>
+
+<script>
+function markAllRead() {
+    document.querySelectorAll(".notification").forEach(item => {
+        item.classList.remove("unread");
+    });
+
+    localStorage.setItem("vybeNotificationsRead", "true");
+}
+
+function loadNotifications() {
+    const isRead = localStorage.getItem("vybeNotificationsRead");
+
+    if (isRead === "true") {
+        document.querySelectorAll(".notification").forEach(item => {
+            item.classList.remove("unread");
+        });
+    }
+}
+
+loadNotifications();
+
+</script>
+
+</body>
+</html>

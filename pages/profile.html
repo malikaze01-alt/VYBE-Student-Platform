@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYBE | Student Profile</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        header {
+            background: #17152f;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            color: #8b83ff;
+            font-size: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        .profile-container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #5145b9;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            margin: auto auto 20px;
+        }
+
+        .profile-card h2 {
+            margin-bottom: 8px;
+        }
+
+        .username {
+            color: #6558d3;
+            margin-bottom: 15px;
+        }
+
+        .bio {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .details {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-top: 20px;
+        }
+
+        .details h3 {
+            margin-bottom: 15px;
+            color: #5145b9;
+        }
+
+        .details p {
+            margin: 12px 0;
+        }
+
+        button {
+            background: #5145b9;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #39318c;
+        }
+
+        footer {
+            background: #17152f;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>VYBE.</h1>
+
+   <nav>
+    <a href="../index.html">Home</a>
+    <a href="community.html">Community</a>
+    <a href="groups.html">Groups</a>
+    <a href="opportunities.html">Opportunities</a>
+    <a href="games.html">Games</a>
+    <a href="students.html">Students</a>
+    <a href="profile.html">Profile</a>
+    <a href="messages.html">Messages</a>
+</nav>
+
+</header>
+
+<main class="profile-container">
+
+    <section class="profile-card">
+
+<div class="avatar" id="avatar">
+
+    S
+
+</div>
+
+<input
+
+    type="file"
+
+    id="photoUpload"
+
+    accept="image/*"
+
+    onchange="uploadPhoto(event)"
+
+>
+
+<button onclick="document.getElementById('photoUpload').click()">
+
+    Change Profile Picture
+
+</button>
+
+        <h2 id="studentName">Student Name</h2>
+        <p class="username" id="studentUsername">@student</p>
+
+        <p class="bio" id="studentBio">
+            Welcome to my VYBE profile!
+            I am a student passionate about technology,
+            innovation, creativity and connecting with people.
+        </p>
+
+        <button onclick="editProfile()">Edit Profile</button>
+
+        <button onclick="editAcademicInfo()">Edit Academic Information</button>
+    </section>
+
+    
+<section class="details">
+    <h3>Academic Information</h3>
+
+    <p><strong>University:</strong>
+        <span id="university">Not added yet</span>
+    </p>
+
+    <p><strong>Major:</strong>
+        <span id="major">Your Course</span>
+    </p>
+
+    <p><strong>Year:</strong>
+        <span id="year">Student Level</span>
+    </p>
+
+ </section>
+
+    <section class="details">
+
+    <h3>My Interests</h3>
+
+    <p id="studentInterests">Technology • Innovation • Business • Networking</p>
+
+    <button onclick="editInterests()">Edit Interests</button>
+
+</section>
+
+    
+<section class="details">
+
+
+    <h3>My Skills</h3>
+
+    <p id="studentSkills">Communication • Creativity • Problem Solving</p>
+
+    <button onclick="editSkills()">Edit Skills</button>
+
+     
+</section>
+
+</main>
+
+<h2 id="studentName">Student Name</h2>
+<p class="username" id="studentUsername">@student</p>
+
+<footer>
+    <p>© 2026 VYBE. Connect. Share. Grow.</p>
+</footer>
+
+<script>
+
+function editProfile() {
+    const fields = [
+        ["studentName", "Enter your full name:"],
+        ["studentUsername", "Enter your username:"],
+        ["university", "Enter your university:"],
+        ["major", "Enter your major:"],
+        ["year", "Enter your academic year:"],
+        ["studentBio", "Write your biography:"]
+    ];
+
+    for (const [id, question] of fields) {
+        const current = document.getElementById(id).textContent;
+        const value = prompt(question, current.replace(/^@/, ""));
+
+        if (value === null) return;
+
+        document.getElementById(id).textContent =
+            id === "studentUsername" ? "@" + value.replace(/^@/, "") : value;
+    }
+
+    saveProfile();
+    alert("Your profile has been saved!");
+}
+
+function uploadPhoto(event) {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function() {
+        document.getElementById("avatar").innerHTML =
+            `<img src="${reader.result}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+
+        saveProfile();
+    };
+
+    reader.readAsDataURL(file);
+}
+
+function saveProfile() {
+    const profile = {
+        name: document.getElementById("studentName").textContent,
+        username: document.getElementById("studentUsername").textContent,
+        university: document.getElementById("university").textContent,
+        major: document.getElementById("major").textContent,
+        year: document.getElementById("year").textContent,
+        bio: document.getElementById("studentBio").textContent,
+        photo: document.getElementById("avatar").querySelector("img")?.src || ""
+    };
+
+    localStorage.setItem("vybeProfile", JSON.stringify(profile));
+}
+
+
+function loadProfile() {
+    const profile = JSON.parse(
+        localStorage.getItem("vybeProfile") || "null"
+    );
+
+    if (!profile) return;
+
+    document.getElementById("studentName").textContent =
+        profile.name || "Student Name";
+
+    document.getElementById("studentUsername").textContent =
+        profile.username || "@student";
+
+    document.getElementById("university").textContent =
+        profile.university || "Not added yet";
+
+    document.getElementById("major").textContent =
+        profile.major || "Not added yet";
+
+    document.getElementById("year").textContent =
+        profile.year || "Not added yet";
+
+    document.getElementById("studentBio").textContent =
+        profile.bio || "Welcome to my VYBE profile!";
+
+    if (profile.photo) {
+        document.getElementById("avatar").innerHTML =
+            `<img src="${profile.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+    }
+}
+
+loadProfile();
+
+
+function editInterests() {
+    const current = document.getElementById("studentInterests").textContent;
+    const updated = prompt("Enter your interests:", current);
+
+    if (updated !== null && updated.trim() !== "") {
+        document.getElementById("studentInterests").textContent = updated;
+        localStorage.setItem("vybeInterests", updated);
+    }
+}
+
+function editSkills() {
+    const current = document.getElementById("studentSkills").textContent;
+    const updated = prompt("Enter your skills:", current);
+
+    if (updated !== null && updated.trim() !== "") {
+        document.getElementById("studentSkills").textContent = updated;
+        localStorage.setItem("vybeSkills", updated); }
+    }
+    
+function editAcademicInfo() {
+    const fields = [
+        ["university", "Enter your university:"],
+        ["major", "Enter your major:"],
+        ["year", "Enter your academic year:"]
+    ];
+
+    for (const [id, question] of fields) {
+        const current = document.getElementById(id).textContent;
+        const value = prompt(question, current);
+
+        if (value === null) return;
+
+        document.getElementById(id).textContent =
+            value.trim() || current;
+    }
+    saveProfile();
+    alert("Academic information updated!");
+}
+
+document.getElementById("studentInterests").textContent =
+    localStorage.getItem("vybeInterests") ||
+    "Technology • Innovation • Business • Networking";
+
+document.getElementById("studentSkills").textContent =
+    localStorage.getItem("vybeSkills") ||
+    "Communication • Creativity • Problem Solving";
+
+</script>
+
+</body>
+</html>

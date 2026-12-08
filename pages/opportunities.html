@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VYBE | Opportunities</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5fb;
+            color: #20243a;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #00000008;
+        }
+
+        .logo {
+            color: #5145d9;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #5145d9;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #5145d9, #8275ef);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .filters button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            color: #5145d9;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .filters button.active,
+        .filters button:hover {
+            background: #5145d9;
+            color: white;
+        }
+
+        .opportunity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px #00000008;
+        }
+
+        .category {
+            color: #5145d9;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .card h3 {
+            margin: 15px 0 10px;
+        }
+
+        .card p {
+            color: #667085;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .details {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background: #5145d9;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .apply-btn:hover {
+            background: #4035bd;
+        }
+
+        #noResults {
+            display: none;
+            padding: 30px;
+            text-align: center;
+            color: #667085;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #17213b;
+            color: white;
+            margin-top: 60px;
+        }
+
+        @media(max-width: 700px) {
+            .opportunity-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">VYBE.</div>
+        <a href="community.html">Back to Community</a>
+    </nav>
+
+    <section class="hero">
+        <h1>Discover Opportunities 🚀</h1>
+
+        <p>
+            Find internships, scholarships, jobs
+            and opportunities to grow.
+        </p>
+    </section>
+
+    <main class="container">
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search opportunities..."
+                oninput="filterOpportunities()"
+            >
+        </div>
+
+        <div class="filters">
+
+            <button class="active"
+                onclick="setCategory('all', this)">
+                All
+            </button>
+
+            <button onclick="setCategory('internship', this)">
+                Internships
+            </button>
+
+            <button onclick="setCategory('scholarship', this)">
+                Scholarships
+            </button>
+
+            <button onclick="setCategory('job', this)">
+                Jobs
+            </button>
+
+            <button onclick="setCategory('competition', this)">
+                Competitions
+            </button>
+
+        </div>
+
+        <div class="opportunity-grid" id="opportunityGrid">
+
+            <div class="card" data-category="internship">
+
+                <span class="category">INTERNSHIP</span>
+
+                <h3>Software Development Intern</h3>
+
+                <p>
+                    Gain practical experience in software
+                    development, programming and teamwork.
+                </p>
+
+                <div class="details">
+                    📍 Remote / On-site<br>
+                    ⏰ Summer Internship
+                </div>
+
+                <a href="https://www.linkedin.com/jobs/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="apply-btn">
+                    Explore Jobs
+                </a>
+
+            </div>
+
+            <div class="card" data-category="scholarship">
+
+                <span class="category">SCHOLARSHIP</span>
+
+                <h3>Student Scholarship Opportunities</h3>
+
+                <p>
+                    Explore financial support opportunities
+                    for college students.
+                </p>
+
+                <div class="details">
+                    🎓 Undergraduate Students<br>
+                    💰 Funding varies
+                </div>
+
+                <a href="https://www.scholarships.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="apply-btn">
+                    Explore Scholarships
+                </a>
+
+            </div>
+
+            <div class="card" data-category="job">
+
+                <span class="category">PART-TIME JOB</span>
+
+                <h3>Student Technology Assistant</h3>
+
+                <p>
+                    Explore technology support and
+                    entry-level IT employment opportunities.
+                </p>
+
+                <div class="details">
+                    📍 Flexible Locations<br>
+                    ⏰ Part-time
+                </div>
+
+                <a href="https://www.indeed.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="apply-btn">
+                    Explore Jobs
+                </a>
+
+            </div>
+
+            <div class="card" data-category="competition">
+
+                <span class="category">COMPETITION</span>
+
+                <h3>Student Innovation Challenge</h3>
+
+                <p>
+                    Develop creative solutions, showcase
+                    your ideas and participate in competitions.
+                </p>
+
+                <div class="details">
+                    💡 Innovation & Technology<br>
+                    👥 Individual or Team
+                </div>
+
+                <a href="https://devpost.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="apply-btn">
+                    Explore Challenges
+                </a>
+
+            </div>
+
+        </div>
+
+        <div id="noResults">
+            No matching opportunities found.
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 VYBE. Connect. Share. Belong.</p>
+    </footer>
+
+    <script>
+
+        let selectedCategory = "all";
+
+        function setCategory(category, button) {
+
+            selectedCategory = category;
+
+            document.querySelectorAll(".filters button")
+                .forEach(btn => btn.classList.remove("active"));
+
+            button.classList.add("active");
+
+            filterOpportunities();
+        }
+
+        function filterOpportunities() {
+
+            const search = document
+                .getElementById("searchInput")
+                .value.toLowerCase();
+
+            const cards = document.querySelectorAll(".card");
+
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+
+                const category = card.dataset.category;
+
+                const content = card.textContent.toLowerCase();
+
+                const matchesCategory =
+                    selectedCategory === "all" ||
+                    category === selectedCategory;
+
+                const matchesSearch = content.includes(search);
+
+                if (matchesCategory && matchesSearch) {
+
+                    card.style.display = "block";
+                    visibleCount++;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+            document.getElementById("noResults").style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        }
+
+    </script>
+    (no subject)
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="community.html">Community</a>
+    <a href="opportunities.html">Opportunities</a>
+    <a href="games.html">Games</a>
+</nav>
+
+
+</body>
+</html>
