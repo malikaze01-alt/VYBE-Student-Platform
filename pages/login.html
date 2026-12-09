@@ -141,57 +141,78 @@
 </div>
 
 <script>
-    function showLogin() {
-        document.getElementById("registerForm").classList.add("hidden");
-        document.getElementById("loginForm").classList.remove("hidden");
-        document.getElementById("message").textContent = "";
+   function showLogin() {
+    document.getElementById("registerForm").classList.add("hidden");
+    document.getElementById("loginForm").classList.remove("hidden");
+    document.getElementById("message").textContent = "";
+}
+
+function showRegister() {
+    document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("registerForm").classList.remove("hidden");
+    document.getElementById("message").textContent = "";
+}
+
+// Register a demo student
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    const users = JSON.parse(localStorage.getItem("vybeUsers") || "[]");
+
+    if (users.some(user => user.email === email)) {
+        document.getElementById("message").textContent =
+            "This email is already registered. Please sign in.";
+        return;
     }
 
-    function showRegister() {
-        document.getElementById("loginForm").classList.add("hidden");
-        document.getElementById("registerForm").classList.remove("hidden");
-        document.getElementById("message").textContent = "";
-    }
+    const profile = {
+        name: name,
+        username: "@" + username.replace(/^@/, ""),
+        email: email,
+        university: "Not added yet",
+        major: "Not added yet",
+        year: "Not added yet",
+        bio: "Welcome to my VYBE profile!"
+    };
 
-    document.getElementById("registerForm").addEventListener("submit", function(e) {
-        e.preventDefault();
+    users.push({ email, password, profile });
 
-        const name = document.getElementById("name").value.trim();
-        const email = document.getElementById("email").value.trim().toLowerCase();
-        const username = document.getElementById("username").value.trim();
+    localStorage.setItem("vybeUsers", JSON.stringify(users));
+    localStorage.setItem("vybeProfile", JSON.stringify(profile));
+    localStorage.setItem("vybeDemoEmail", email);
 
-        const profile = {
-            name: name,
-            username: "@" + username.replace(/^@/, ""),
-            email: email,
-            university: "Not added yet",
-            major: "Not added yet",
-            year: "Not added yet",
-            bio: "Welcome to my VYBE profile!"
-        };
+    alert("Welcome to VYBE! Your account has been created.");
+    window.location.href = "profile.html";
+});
 
-        localStorage.setItem("vybeProfile", JSON.stringify(profile));
+// Sign in a demo student
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    const users = JSON.parse(localStorage.getItem("vybeUsers") || "[]");
+
+    const account = users.find(user =>
+        user.email === email && user.password === password
+    );
+
+    if (account) {
+        localStorage.setItem("vybeProfile", JSON.stringify(account.profile));
         localStorage.setItem("vybeDemoEmail", email);
-
-        alert("Welcome to VYBE! Your demo profile is ready.");
-
         window.location.href = "profile.html";
-    });
+    } else {
+        document.getElementById("message").textContent =
+            "Incorrect email or password. Please try again.";
+    }
+});
 
-    document.getElementById("loginForm").addEventListener("submit", function(e) {
-        e.preventDefault();
-
-        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-        const savedEmail = localStorage.getItem("vybeDemoEmail");
-
-        if (email === savedEmail && savedEmail !== null) {
-            window.location.href = "profile.html";
-        } else {
-            document.getElementById("message").textContent =
-                "Demo account not found. Please create an account first.";
-        }
-    });
 </script>
-
 </body>
 </html>
